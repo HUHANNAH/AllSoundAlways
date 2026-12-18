@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>声伴 · 音乐呼吸引导</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="23" fill="#ef992b"/><path stroke="#fff8e2" stroke-width="4" stroke-linecap="round" d="M9 25v3m6-10v13m6-19v24m6-21v16m6-12v8m6-5v2"/></svg>声伴</div>
+<nav id="nav"><button data-icon="mic">跟着唱</button><button data-icon="listen">静静听</button><button data-icon="music">节律练习</button><button data-icon="moon">睡前放松</button></nav>
+<div class="tools"><button data-icon="help" id="help">使用指南</button><button data-icon="gear" id="prefs" aria-label="显示设置"></button></div></header>
+<main>
+<section id="stage">
+<div class="sky"></div><canvas></canvas>
+<div class="top"><span class="badge" id="status">准备就绪</span><div class="dots"></div><div class="tools"><button id="project" data-icon="cast" title="打开独立展示" aria-label="打开独立展示"></button><button id="full" data-icon="full" title="全屏引导" aria-label="全屏引导"></button></div></div>
+<div class="phase"><b id="word">吸气</b><span id="count"></span></div>
+<div class="transport"><div id="now"></div><div class="actions">
+<button id="reset" data-icon="reset" aria-label="重置" title="重置"></button><button class="primary" id="play"></button><button id="guide" data-icon="eye" aria-label="自由呼吸" title="自由呼吸"></button></div><div class="caption" id="tip"></div></div>
+<button id="leave" hidden>退出全屏</button>
+</section>
+<aside>
+<div class="line"><h2 id="heading">节律设置</h2><button id="restore" class="link" data-icon="reset">恢复推荐</button></div>
+<div id="external">
+<button id="pick" class="choose"></button>
+<div class="pair"><div><label for="bpm">速度 BPM</label><div class="step"><button data-step="bpm,-1" aria-label="慢一拍">−</button><input type="number" id="bpm" min="40" max="180" inputmode="numeric"><button data-step="bpm,1" aria-label="快一拍">＋</button></div></div><div><label for="meter">拍号</label><select id="meter"><option value="2">2/4 拍</option><option value="3">3/4 拍</option><option value="4">4/4 拍</option></select></div></div>
+<div class="sync"><button data-icon="tap" id="tap">跟拍测速</button><button id="earlier" aria-label="提前0.1秒">− 0.1s</button><button id="align">首拍对齐</button><button id="later" aria-label="延后0.1秒">+ 0.1s</button></div>
+</div>
+<div id="internal" hidden><div id="list"></div>
+<div id="sound"><label for="volume">音乐音量</label><input id="volume" type="range" min="0" max="100" value="60"></div>
+<div id="sleep" hidden><label for="timer">定时结束</label><select id="timer"><option value="5">5 分钟</option><option value="10" selected>10 分钟</option><option value="15">15 分钟</option><option value="30">30 分钟</option></select><p id="haptic"><label><input type="checkbox" id="vibe"> 切换时轻振</label></p><small>最后 20 秒淡出。请保持网页在前台，锁屏后可能中断。</small></div>
+<div id="train"><div class="seg" id="voice"><button>自然呼吸</button><button>轻声「呜」</button><button>仅听音乐</button></div></div></div>
+<hr>
+<div class="line"><h3>呼吸节律</h3><span id="rate"></span></div>
+<div id="levels" class="seg"><button>轻松</button><button>平稳</button><button>舒展</button><button>自定义</button></div>
+<div id="breath"></div>
+<div id="metrics"></div>
+<small id="hint"></small>
+</aside>
+</main>
+<footer><span data-icon="info">按舒适程度呼吸，无需吸满或呼尽。如感到头晕、胸闷或气短，请停止练习。</span><span id="source"></span></footer>
+<dialog id="dialog"><div class="line"><h2 id="title"></h2><button id="close" data-icon="x" aria-label="关闭"></button></div><div id="content"></div></dialog><div id="toast" role="status"></div>
+<audio id="audio" preload="metadata" playsinline></audio>
+<script src="rhythm.js"></script><script src="orb.js"></script><script src="app.js"></script></body></html>

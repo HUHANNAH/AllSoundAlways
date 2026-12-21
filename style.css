@@ -61,3 +61,6 @@ body:is(.screen,.clean) .phase{top:50%}
  main{display:grid;grid-template-columns:1fr 316px;gap:10px;min-height:0}aside{height:calc(100dvh - 72px);overflow:auto;justify-content:flex-start;padding:12px}aside>*{flex-shrink:0}#stage{min-height:0;height:calc(100dvh - 72px)}.top{padding:10px}.top button{width:34px;height:34px}.badge{font-size:12px}.caption,#now{display:none}.transport{bottom:4%}.actions button{width:41px;height:41px}.actions .primary{height:44px;width:128px;font-size:15px}.phase b{font-size:21px}.phase span{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body:not(.dark):not(.screen) canvas {
+    filter: saturate(75%);
+}

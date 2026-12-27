@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>声伴 · 音乐呼吸引导</title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>声息 · 音乐呼吸引导</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="brand"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="23" fill="#ef992b"/><path stroke="#fff8e2" stroke-width="4" stroke-linecap="round" d="M9 25v3m6-10v13m6-19v24m6-21v16m6-12v8m6-5v2"/></svg>声伴</div>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 144 86"><g fill="none" stroke="currentColor" stroke-width="2.3"><ellipse cx="44" cy="45" rx="42" ry="39"/><ellipse cx="83" cy="48" rx="36" ry="29" transform="rotate(-37 83 48)"/><ellipse cx="118" cy="51" rx="23" ry="21"/></g><g fill="currentColor"><circle cx="74" cy="18" r="2.6"/><circle cx="103" cy="67" r="2.6"/></g></svg>声息<span>音乐呼吸</span></div>
 <nav id="nav"><button data-icon="mic">跟着唱</button><button data-icon="listen">静静听</button><button data-icon="music">节律练习</button><button data-icon="moon">睡前放松</button></nav>
-<div class="tools"><button data-icon="help" id="help">使用指南</button><button data-icon="gear" id="prefs" aria-label="显示设置"></button></div></header>
+<div class="tools"><button id="learn" aria-haspopup="dialog" aria-controls="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>腹式呼吸教学</button><button data-icon="help" id="help">使用指南</button><button data-icon="gear" id="prefs" aria-label="显示设置"></button></div></header>
 <main>
 <section id="stage">
-<div class="sky"></div><canvas></canvas>
+<canvas></canvas>
 <div class="top"><span class="badge" id="status">准备就绪</span><div class="dots"></div><div class="tools"><button id="project" data-icon="cast" title="打开独立展示" aria-label="打开独立展示"></button><button id="full" data-icon="full" title="全屏引导" aria-label="全屏引导"></button></div></div>
 <div class="phase"><b id="word">吸气</b></div>
 <div class="transport"><div id="now"></div><div class="actions">
@@ -15,10 +15,10 @@
 <button id="leave" hidden>退出全屏</button>
 </section>
 <aside>
-<h2 id="heading">跟随音乐</h2>
+<div class="ornament" aria-hidden="true"></div><h2 id="heading">跟随音乐</h2>
 <div id="external">
 <button id="pick" class="choose"></button>
-<p class="prompt">选首常唱歌曲，找不到就跟拍测速</p>
+<p class="prompt">选歌后请自行播放，找不到就跟拍测速。</p>
 <div class="sync"><button data-icon="tap" id="tap">跟拍测速</button><button id="align" data-icon="reset">首拍对齐</button></div>
 <hr>
 <h3>呼吸节律</h3>
@@ -32,5 +32,21 @@
 </main>
 <footer><span data-icon="info">按舒适程度呼吸，无需吸满或呼尽。如感到头晕、胸闷或气短，请停止练习。</span><span id="source"></span></footer>
 <dialog id="dialog"><div class="line"><h2 id="title"></h2><button id="close" data-icon="x" aria-label="关闭"></button></div><div id="content"></div></dialog><div id="toast" role="status"></div>
+<dialog id="lesson" aria-labelledby="lessonName">
+<div class="lessonLayout">
+<button id="lessonExit" data-icon="x" aria-label="关闭教学"></button>
+<div id="lessonText" aria-live="polite" aria-atomic="true">
+<p id="lessonName">腹式呼吸教学</p>
+<h2 id="lessonTitle"></h2>
+<p id="lessonDetail"></p>
+</div>
+<div id="lessonArt"><picture hidden><source media="(orientation: portrait)" srcset="lesson/mobile1.webp"><img src="lesson/wide1.webp" alt="坐靠椅背，双脚平放，双手放在腿上"></picture>
+<picture hidden><source media="(orientation: portrait)" srcset="lesson/mobile2.webp"><img src="lesson/wide2.webp" alt="一手轻放在肋骨下方的腹部"></picture>
+<picture hidden><source media="(orientation: portrait)" srcset="lesson/mobile3.webp"><img src="lesson/wide3.webp" alt="用鼻子吸气时，腹部向外鼓起"></picture>
+<picture hidden><source media="(orientation: portrait)" srcset="lesson/mobile4.webp"><img src="lesson/wide4.webp" alt="呼气时，腹部向内自然回落"></picture></div>
+<div class="lessonBottom">
+<div class="lessonButtons"><button id="lessonBack">上一步</button><button id="lessonNext" autofocus>下一步</button></div>
+<div id="lessonSteps" aria-label="教学进度" role="progressbar" aria-valuemin="1" aria-valuemax="4"><i></i><i></i><i></i><i></i></div>
+</div></div></dialog>
 <audio id="audio" preload="metadata" playsinline></audio>
 <script src="rhythm.js"></script><script src="orb.js"></script><script src="app.js"></script></body></html>
